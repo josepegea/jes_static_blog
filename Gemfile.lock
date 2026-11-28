@@ -57,11 +57,11 @@ GEM
       shellany (~> 0.0)
       thor (>= 0.18.1)
     guard-compat (1.2.1)
-    guard-nanoc (2.1.10)
+    guard-nanoc (2.1.11)
       guard (~> 2.8)
       guard-compat (~> 1.0)
-      nanoc-cli (~> 4.11, >= 4.11.14)
-      nanoc-core (~> 4.11, >= 4.11.14)
+      nanoc-cli (~> 4.14)
+      nanoc-core (~> 4.14)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     immutable-ruby (0.2.0)
@@ -80,15 +80,14 @@ GEM
     lumberjack (1.4.2)
     memo_wise (1.13.0)
     method_source (1.1.0)
-    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    nanoc (4.13.5)
+    nanoc (4.14.8)
       addressable (~> 2.5)
       nanoc-checking (~> 1.0, >= 1.0.2)
-      nanoc-cli (= 4.13.5)
-      nanoc-core (= 4.13.5)
+      nanoc-cli (= 4.14.8)
+      nanoc-core (= 4.14.8)
       nanoc-deploying (~> 1.0)
       parallel (~> 1.12)
       tty-command (~> 0.8)
@@ -96,14 +95,14 @@ GEM
     nanoc-checking (1.0.6)
       nanoc-cli (~> 4.12, >= 4.12.5)
       nanoc-core (~> 4.12, >= 4.12.5)
-    nanoc-cli (4.13.5)
+    nanoc-cli (4.14.8)
       cri (~> 2.15)
       diff-lcs (~> 1.3)
       logger (~> 1.6)
-      nanoc-core (= 4.13.5)
+      nanoc-core (= 4.14.8)
       pry
       zeitwerk (~> 2.1)
-    nanoc-core (4.13.5)
+    nanoc-core (4.14.8)
       base64 (~> 0.2)
       concurrent-ruby (~> 1.1)
       ddmetrics (~> 1.0)
@@ -114,17 +113,14 @@ GEM
       slow_enumerator_tools (~> 1.0)
       tty-platform (~> 0.2)
       zeitwerk (~> 2.1)
-    nanoc-dart-sass (1.0.4)
-      nanoc-core (~> 4.13, >= 4.13.1)
-      sass-embedded (~> 1.56)
-    nanoc-deploying (1.0.3)
+    nanoc-dart-sass (2.0.0)
+      nanoc-core (~> 4.14)
+      sass-embedded (~> 1.80)
+    nanoc-deploying (1.0.4)
       nanoc-checking (~> 1.0)
-      nanoc-cli (~> 4.11, >= 4.11.15)
-      nanoc-core (~> 4.11, >= 4.11.15)
+      nanoc-cli (~> 4.14)
+      nanoc-core (~> 4.14)
     nenv (0.3.0)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
@@ -187,13 +183,13 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  activesupport
+  activesupport (~> 8.1)
   adsf
   builder
   guard-nanoc
   kramdown
-  nanoc (~> 4.13.5)
-  nanoc-dart-sass (~> 1.0)
+  nanoc (~> 4.14)
+  nanoc-dart-sass (~> 2.0)
   nokogiri (~> 1.18)
   pry
   pry-byebug
@@ -201,4 +197,4 @@ DEPENDENCIES
   webrick
 
 BUNDLED WITH
-  4.1.1
+  4.0.20

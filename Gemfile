@@ -3,7 +3,7 @@
 
 source 'https://rubygems.org'
 
-gem 'nanoc', '~> 4.13.5'
+gem 'nanoc', '~> 4.14'
 gem 'adsf'
 
 # Markdown support
@@ -13,14 +13,14 @@ gem 'kramdown'
 gem "builder"
 
 # Basic Ruby Kung-Fu
-gem "activesupport"
+gem "activesupport", '~> 8.1'
 
 gem 'rake'
 gem 'webrick'
 
 # Plugins auto-loaded by nanoc (SASS filter, Guard)
 group :nanoc do
-  gem 'nanoc-dart-sass', '~> 1.0'
+  gem 'nanoc-dart-sass', '~> 2.0'
   gem 'guard-nanoc'
 end
 

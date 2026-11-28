@@ -172,7 +172,18 @@ Going through 3.4 isolates Ruby-language changes from the nanoc 4.14 jump.
    declared dependencies; add any that a gem fails to `require`.
 5. Build and compare.
 
-## Phase 4 — Ruby 3.4 → 4.0 and nanoc 4.14
+## Phase 4 — Ruby 3.4 → 4.0 and nanoc 4.14 ✅
+
+Done:
+
+- Ruby 4.0.10 (ships Bundler 4.0.20; lockfile stays on 4.1.1).
+- nanoc 4.14.8 (`~> 4.14`), nanoc-dart-sass 2.0.0 (sass-embedded 1.108.2),
+  activesupport 8.1.4.1 (`~> 8.1`), everything else `bundle update`d.
+- `RUBYOPT=-W:deprecated` build: no warnings. Output (including both Atom
+  feeds and the sitemap) identical to the baseline; internal links ok.
+- `nanoc view` serves; `guard list` still finds the Nanoc plugin.
+
+Original steps:
 
 1. `.ruby-version` → latest 4.0.x; reinstall gems as in Phase 3.
 2. Gemfile: `nanoc` → `~> 4.14`, `nanoc-dart-sass` → `~> 2.0`.
