@@ -2,7 +2,7 @@
   description = "josepegea.com static site (Nanoc)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-ruby = {
       url = "github:bobvanderlinden/nixpkgs-ruby";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,9 +14,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        # Ruby version taken from .ruby-version. nixpkgs is pinned to 24.05
-        # (GCC 13) because Ruby 3.1.0 and old native gems (ffi, sassc)
-        # fail to compile with GCC 15's C23 default.
+        # Ruby version taken from .ruby-version.
         ruby = nixpkgs-ruby.lib.packageFromRubyVersionFile {
           file = ./.ruby-version;
           inherit system;

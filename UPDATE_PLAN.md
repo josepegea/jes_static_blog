@@ -144,7 +144,19 @@ Original steps:
    - Replace mutated literals (`res = ""`, `str = ""`) with `+""` or
      `String.new`, or rewrite with interpolation / `Array#join`.
 
-## Phase 3 — Ruby 3.1 → 3.4 (stepping stone)
+## Phase 3 — Ruby 3.1 → 3.4 (stepping stone) ✅
+
+Done:
+
+- `flake.nix`: nixpkgs `nixos-24.05` → `nixos-26.05` (GCC 15), GCC pin
+  comment removed, nixpkgs-ruby updated. (`nixos-26.11` was branched but not
+  yet released at the time; bump later.)
+- Ruby 3.4.13; gems reinstalled from scratch, all native extensions build
+  with GCC 15. Bundler 4.1.1 in the lockfile.
+- `RUBYOPT=-W:deprecated` build: no warnings at all.
+- Output identical to the baseline; `nanoc view` works.
+
+Original steps:
 
 Going through 3.4 isolates Ruby-language changes from the nanoc 4.14 jump.
 
