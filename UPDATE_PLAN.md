@@ -75,10 +75,25 @@ From here on, after each step run `cd site && bundle exec rake compare`.
 Expected differences (generator version strings, CSS formatting) are noted
 per phase below.
 
-## Phase 1 — Remove dead weight and replace Ruby Sass (still Ruby 3.1, nanoc 4.12)
+## Phase 1 — Remove dead weight and replace Ruby Sass (still Ruby 3.1, nanoc 4.12) ✅
 
-The Sass engine is the riskiest change, so do it while everything else is
-held still.
+Done:
+
+- Removed `compass`, `bootstrap-sass`, `rb-readline` (and with them Ruby
+  Sass 3.4, `sassc`, `autoprefixer-rails`, `execjs`, `chunky_png`).
+- Added `nanoc-dart-sass` (resolved to 1.0.3 with `sass-embedded` 1.102) in
+  the `:nanoc` Gemfile group — nanoc only auto-requires plugins from that
+  group; outside it the `dart_sass` filter is "unknown".
+- `Rules`: `filter :dart_sass, syntax: 'scss'`. No Dart Sass deprecation
+  warnings for `stylesheet.scss`.
+- Only `stylesheet.css` changed. Besides whitespace, the differences are
+  equivalent: `@charset "UTF-8"` added, `"\2022"` emitted as a literal `•`,
+  one `transparent` emitted as `rgba(0,0,0,0)`.
+- Dropped `/site/.sass-cache/` from `.gitignore`.
+- Original snapshot kept at `../jes_static_blog_baseline_phase0`; the main
+  baseline was refreshed with the Dart Sass output.
+
+Original steps:
 
 1. Gemfile: remove `compass`, `bootstrap-sass`, `rb-readline`.
 2. Add `nanoc-dart-sass` `~> 1.0` (1.0.4 supports nanoc 4.12 and Ruby 3.1;

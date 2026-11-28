@@ -6,12 +6,6 @@ source 'https://rubygems.org'
 gem 'nanoc', '4.12.6'
 gem 'adsf'
 
-# SASS & cool stuff
-gem 'compass'
-gem 'bootstrap-sass'
-
-gem 'rb-readline'
-
 # Markdown support
 gem 'kramdown'
 
@@ -24,8 +18,9 @@ gem "activesupport"
 gem 'rake'
 gem 'webrick'
 
-# Guard
+# Plugins auto-loaded by nanoc (SASS filter, Guard)
 group :nanoc do
+  gem 'nanoc-dart-sass', '~> 1.0'
   gem 'guard-nanoc'
 end
 
