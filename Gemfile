@@ -33,3 +33,5 @@ group :debug, optional: true do
   gem 'pry'
   gem 'pry-byebug'
 end
+
+gem "nokogiri", "~> 1.18"

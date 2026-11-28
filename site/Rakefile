@@ -30,3 +30,22 @@ end
 task :clean do
   sh "rm -rf output/*"
 end
+
+# Snapshot of the output used as reference while updating the toolchain
+BASELINE_DIR = ENV['BASELINE'] || File.expand_path('../../jes_static_blog_baseline', __dir__)
+
+# Saves the current output as the baseline
+task baseline: %w(build) do
+  sh "rsync -a --delete --exclude .git output/ #{BASELINE_DIR}/"
+end
+
+# Rebuilds from scratch and diffs the output against the baseline
+task :compare do
+  sh "rm -rf tmp"
+  Rake::Task[:clean].invoke
+  Rake::Task[:build].invoke
+  sh "bundle exec nanoc check internal_links"
+  sh "diff -r -x .git #{BASELINE_DIR} output" do |ok, _|
+    puts(ok ? "Output identical to baseline" : "Output differs from baseline (see above)")
+  end
+end
