@@ -3,7 +3,7 @@
 
 source 'https://rubygems.org'
 
-gem 'nanoc', '4.12.6'
+gem 'nanoc', '~> 4.13.5'
 gem 'adsf'
 
 # Markdown support

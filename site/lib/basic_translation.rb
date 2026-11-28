@@ -89,7 +89,7 @@ def language_links(item, options = {}, link_options = {})
 end
 
 def links_to_translated_pages(item, options = {}, link_options = {})
-  str = ""
+  str = +""
   force_home = options[:force_home] || false
   if force_home || item[:canonical_identifier] != '/'
     if (versions = translations_of(item)).size > 1

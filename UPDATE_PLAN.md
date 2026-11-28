@@ -109,7 +109,26 @@ Original steps:
    All other files should be identical.
 6. Remove `/site/.sass-cache/` from `.gitignore` if nothing creates it anymore.
 
-## Phase 2 — Latest nanoc and gems that still run on Ruby 3.1
+## Phase 2 — Latest nanoc and gems that still run on Ruby 3.1 ✅
+
+Done:
+
+- nanoc 4.12.6 → 4.13.5 (`~> 4.13.5`), nanoc-dart-sass 1.0.4. 4.12.21 was
+  skipped as a resting point: `nanoc-checking` 1.0.6 crashes with it
+  (`ANSIStringColorizer.new`), the pair only matches again from 4.13.
+- nanoc-core now depends on the `psych` gem, which needs libyaml headers:
+  added `pkgs.libyaml` to `flake.nix`.
+- `bundle update`: activesupport 7.2.4, kramdown 2.6.1, adsf 1.5.3, rack 3.2
+  (+ rackup), builder 3.3.0, webrick 1.9.2, guard 2.21. `nanoc view` still
+  serves fine.
+- `lib/default.rb`: `active_support/dependencies` → `active_support/core_ext/object/blank`
+  (with AS 7.2 the old require no longer provided `present?`, so the build
+  failed until this was changed).
+- Mutated string literals now start as `+""`.
+- `rake compare` ignores the `<meta name="generator">` line (nanoc version).
+- Output identical to the baseline.
+
+Original steps:
 
 1. `nanoc` `4.12.6` → `4.12.21` (bug-fix only), build and compare.
 2. `nanoc` → `~> 4.13` (4.13.5 is the last release that supports Ruby 3.1).

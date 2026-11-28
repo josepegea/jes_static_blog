@@ -29,6 +29,7 @@
             pkgs.gnumake
             pkgs.pkg-config
             pkgs.libffi
+            pkgs.libyaml
             pkgs.git
           ];
 

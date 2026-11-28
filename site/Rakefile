@@ -45,7 +45,8 @@ task :compare do
   Rake::Task[:clean].invoke
   Rake::Task[:build].invoke
   sh "bundle exec nanoc check internal_links"
-  sh "diff -r -x .git #{BASELINE_DIR} output" do |ok, _|
+  # Ignore the generator meta tag, which carries the nanoc version
+  sh "diff -r -x .git -I '<meta name=\"generator\"' #{BASELINE_DIR} output" do |ok, _|
     puts(ok ? "Output identical to baseline" : "Output differs from baseline (see above)")
   end
 end

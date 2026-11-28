@@ -4,7 +4,7 @@
 # before nanoc starts compiling.
 
 require 'active_support'
-require 'active_support/dependencies'
+require 'active_support/core_ext/object/blank'
 
 include Nanoc::Helpers::Rendering
 include Nanoc::Helpers::LinkTo
@@ -62,7 +62,7 @@ def html_options(options)
 end
 
 def enclose_block(text, container_type = 'div', options = {})
-  res = ""
+  res = +""
   res << "<#{container_type} #{html_options(options)} >\n"
   res << text
   res << "\n"
@@ -73,7 +73,7 @@ end
 # Encloses text in HTML containers for Markdown docs
 
 def md_include_html(html)
-  res = "{::options parse_block_html=\"true\" /}\n"
+  res = +"{::options parse_block_html=\"true\" /}\n"
   res << html
   res << "\n{::options parse_block_html=\"false\" /}\n"
   return res
@@ -88,7 +88,7 @@ def md_end_block(container_type = 'div')
 end
 
 def md_enclose_block(text, container_type = 'div', options = {})
-  res = ""
+  res = +""
   res << md_begin_block(container_type, options)
   res << text
   res << "\n"
