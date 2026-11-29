@@ -4,18 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal bilingual (English/Spanish) website and blog for josepegea.com, built with **Nanoc 4.12** (Ruby 3.1.0, see `.ruby-version`). The Nanoc site lives in `site/`; `howto_doc/` holds historical notes on setup and deployment. There is no test suite.
+Personal bilingual (English/Spanish) website and blog for josepegea.com, built with **Nanoc 4.14** (Ruby 4.0, see `.ruby-version`). The Nanoc site lives in `site/`; `howto_doc/` holds historical notes on setup and deployment. There is no test suite.
 
 ## Commands
 
-On NixOS, enter the dev shell first with `nix develop` (see `flake.nix`: Ruby from `.ruby-version` via nixpkgs-ruby, gems installed locally into `.bundle/vendor`).
+On NixOS, enter the dev shell first with `nix develop` (see `flake.nix`: Ruby from `.ruby-version` via nixpkgs-ruby, gems installed locally into `.bundle/vendor`). Nanoc plugins (`nanoc-dart-sass`, `nanoc-live`) must stay in the Gemfile's `:nanoc` group, which is the only group nanoc auto-requires. The `debug` gem lives in an optional `:debug` group (`bundle config set --local with debug`).
 
 All commands run from `site/` (after `bundle install` at the repo root):
 
 - `bundle exec rake` / `rake build` — compile the site into `site/output/` (`bundle exec nanoc`)
 - `rake view` — build and serve at http://localhost:3000/
-- `rake live` — `nanoc live` (rebuild on change + serve); alternatively `bundle exec guard` uses the `Guardfile`
-- `bundle exec nanoc check internal_links` — validate internal links
+- `rake live` — `nanoc live` from the `nanoc-live` gem (serve + rebuild on changes to `content/`, `layouts/`, `lib/`, `Rules`, `nanoc.yaml`, with browser live reload; restart it after editing `config/deploy.yml`)
+- `bundle exec nanoc check internal_links` — validate internal links (needs `nokogiri`)
+- `rake baseline` / `rake compare` — snapshot `output/` to `../../jes_static_blog_baseline` (override with `BASELINE=`), then rebuild from scratch, check links and diff against it (ignoring the generator meta tag). Use it to verify that toolchain changes don't alter the output
 - `rake deploy` — clean, build with Piwik tracking enabled (`NANOC_CONF_track_stats=true`), then `nanoc deploy` to the `gh-pages` branch (GitHub Pages; custom domain via `content/CNAME`)
 
 ## Deployment caveat: `site/output/` is a git repo
@@ -24,7 +25,7 @@ All commands run from `site/` (after `bundle install` at the repo root):
 
 ## Architecture
 
-- **Legacy identifiers**: `nanoc.yaml` uses `identifier_type: legacy` and `string_pattern_type: legacy`, so `Rules` patterns match identifiers like `/en/blog/foo/` (no extensions) and use `*` globs. Items with `.md` go through `erb` → `kramdown` → layout; other text items go through `erb` → layout; `xml`/`txt` (feeds, sitemap) get `erb` only; `scss` is compiled to CSS. Pages route to `/<identifier>/index.html`.
+- **Legacy identifiers**: `nanoc.yaml` uses `identifier_type: legacy` and `string_pattern_type: legacy`, so `Rules` patterns match identifiers like `/en/blog/foo/` (no extensions) and use `*` globs. Items with `.md` go through `erb` → `kramdown` → layout; other text items go through `erb` → layout; `xml`/`txt` (feeds, sitemap) get `erb` only; `scss` is compiled to CSS with Dart Sass (`filter :dart_sass`). Pages route to `/<identifier>/index.html`.
 - **Multilingual model** (`lib/basic_translation.rb`): content is under `content/en/` and `content/es/`. Translated versions of the same page share a `canonical_identifier` front-matter value (e.g. `'/blog/20191123-ruby-development-market'`) and set `language: en|es`. Helpers resolve links by canonical identifier + language:
   - `l_link_to(label, canonical_id, lang)` / `l_url_for(...)` — always use these for internal links rather than hard-coded paths; they fall back to another language if a translation is missing and raise if the canonical id doesn't exist.
   - `layout_for_item` picks a localized layout `/<lang>/<layout>/` if present, else the generic one (`layouts/default.html`, `bare.html`, `none.html`). Front matter `layout:` overrides `default`.

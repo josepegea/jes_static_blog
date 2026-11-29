@@ -195,7 +195,29 @@ Original steps:
    `XMLSitemap`. Validate both Atom feeds (`/en/feed.xml`, `/es/feed.xml`)
    and the sitemap in the output diff.
 
-## Phase 5 — Tooling and docs
+## Phase 5 — Tooling and docs ✅
+
+Done:
+
+- `nanoc live` used to come from `guard-nanoc`'s fallback command (the real
+  `nanoc-live` gem was never installed, so `nanoc compile --watch` didn't
+  work). Replaced `guard-nanoc` with `nanoc-live` 1.1.1 in the `:nanoc`
+  group and deleted `site/Guardfile`. `rake live` serves, recompiles on
+  change and injects live reload (always on; there is no `-L` flag).
+  Unlike the old Guardfile it does not watch `config/`.
+- Optional `:debug` group: `pry`/`pry-byebug` → `debug` 1.11. (`pry` itself
+  stays in the lockfile: `nanoc-cli` 4.14 depends on it for `nanoc shell`.)
+- Gemfile rewritten with `~>` constraints for every direct dependency, and
+  short comments on why each gem is there.
+- `CLAUDE.md` updated (versions, Dart Sass, `nanoc-live`, `:nanoc` group,
+  `rake baseline`/`compare`). Removed `howto_doc/AutoCompileWithGuard.md`
+  and `howto_doc/DeployRailsPlayground.md`; rewrote
+  `howto_doc/StartingLocalServer.md`.
+- Lockfile platforms left as they are (`arm64-darwin`, `x86_64-linux`):
+  harmless, and keeps the option of building on a Mac.
+- Output identical to the baseline.
+
+Original steps:
 
 1. Decide between `nanoc live` and Guard. `rake live` already covers
    rebuild-and-serve; if Guard isn't used anymore, drop `guard-nanoc`, the
