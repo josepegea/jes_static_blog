@@ -513,24 +513,28 @@ label {
       top: 6px;
     }
   }
+  // Grid instead of inline-blocks so horizontal and vertical gaps match
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1em;
+  }
   .skills-box {
-    display: inline-block;
-    width: 45%;
-    padding: 4px;
-    margin-bottom: 6px;
-    min-height: 15em;
-    vertical-align: top;
+    padding: 4px 12px 8px;
     color: $notice-text-color;
     background-color: $notice-background-color;
     h3 {
       font-family: $body-font !important;
       font-size: 16px;
       color: $notice-h2-color;
+      margin-top: 0.5em;
+      padding-top: 0;
       padding-left: 0px;
       padding-bottom: 6px;
-      margin-left: 8px;
     }
     ul {
+      margin-bottom: 0.5em;
       li {
         font-size: 12px;
       }
@@ -963,10 +967,10 @@ label {
         top: auto;
       }
     }
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
     .skills-box {
-      display: block;
-      width: auto;
-      min-height: 0;
       ul li {
         font-size: 14px;
       }

@@ -296,6 +296,8 @@ the Rails repo, but it wasn't merged.
 
 A selection of technical skills.
 
+<%= md_begin_block('div', :class => 'skills-grid') %>
+
 <%= md_begin_block('div', :class => 'skills-box') %>
 
 ### Languages and Tools
@@ -342,6 +344,8 @@ A selection of technical skills.
 * Ruby on Rails (including HotWire)
 * React (hooks), Angular, Stimulus.js, Vanilla JS
 * Storybook
+
+<%= md_end_block %>
 
 <%= md_end_block %>
 
