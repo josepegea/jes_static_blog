@@ -233,6 +233,21 @@ Original steps:
 
 ## Phase 6 — Deploy check
 
+Progress:
+
+- `site/output` re-created as a clone on `gh-pages` tracking
+  `origin/gh-pages`; `nanoc deploy --dry-run` works.
+- Piwik and Disqus disabled for deploys: stats.josepegea.com is down and
+  comments are no longer wanted. `rake deploy` no longer forces
+  `track_stats=true`; new `show_comments: false` flag in `config/deploy.yml`
+  gates the posts' `has_comments`. Env overrides are now parsed as YAML
+  (`NANOC_CONF_x=false` used to be the truthy string `"false"`).
+  Baseline refreshed (only change: Disqus block gone from the 4 posts).
+- Known: sitemap `<lastmod>` comes from file mtimes, which reflect the last
+  checkout of the repo, not real edit dates.
+
+Steps:
+
 1. Final full compare against the baseline; every remaining difference
    should be explained (CSS formatting, nanoc generator version, intentional
    fixes).
@@ -240,8 +255,8 @@ Original steps:
    feeds, and the redirect pages (`cv.html`, `contact.html`).
 3. Confirm `site/output` is still a valid `gh-pages` checkout
    (`git -C site/output status`), then `rake deploy`.
-4. Verify https://www.josepegea.com (stylesheet loads, Piwik snippet present
-   when `track_stats=true`), merge `modernize` into `master`.
+4. Verify https://www.josepegea.com (stylesheet loads, no Piwik or Disqus
+   snippets), merge `modernize` into `master`.
 
 ## Later (not part of this update)
 

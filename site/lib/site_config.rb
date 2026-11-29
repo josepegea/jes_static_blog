@@ -15,7 +15,8 @@ class SiteConfig
     @deploy = YAML.load_file(File.dirname(__FILE__) + '/../config/deploy.yml')
     @deploy.keys.each do |k|
       env_val = ENV["NANOC_CONF_#{k}"]
-      @deploy[k] = env_val if env_val.present?
+      # Parse as YAML so that "false" becomes false, like in deploy.yml
+      @deploy[k] = YAML.safe_load(env_val) if env_val.present?
     end
   end
 

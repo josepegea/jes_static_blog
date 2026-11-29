@@ -1,3 +1,4 @@
 track_stats: false
 piwik_site: '2'
 show_subscribe_form: false
+show_comments: false

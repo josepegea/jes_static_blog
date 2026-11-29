@@ -17,7 +17,7 @@ All commands run from `site/` (after `bundle install` at the repo root):
 - `rake live` — `nanoc live` from the `nanoc-live` gem (serve + rebuild on changes to `content/`, `layouts/`, `lib/`, `Rules`, `nanoc.yaml`, with browser live reload; restart it after editing `config/deploy.yml`)
 - `bundle exec nanoc check internal_links` — validate internal links (needs `nokogiri`)
 - `rake baseline` / `rake compare` — snapshot `output/` to `../../jes_static_blog_baseline` (override with `BASELINE=`), then rebuild from scratch, check links and diff against it (ignoring the generator meta tag). Use it to verify that toolchain changes don't alter the output
-- `rake deploy` — clean, build with Piwik tracking enabled (`NANOC_CONF_track_stats=true`), then `nanoc deploy` to the `gh-pages` branch (GitHub Pages; custom domain via `content/CNAME`)
+- `rake deploy` — clean, build with the flags in `config/deploy.yml` (plus any `NANOC_CONF_*` env overrides), then `nanoc deploy` to the `gh-pages` branch (GitHub Pages; custom domain via `content/CNAME`)
 
 ## Deployment caveat: `site/output/` is a git repo
 
@@ -32,5 +32,5 @@ All commands run from `site/` (after `bundle install` at the repo root):
   - UI strings come from `locales/en.yml` / `locales/es.yml` via `t('layout.options.home')` (`lib/locale_manager.rb`); a missing key raises at compile time, so add keys to both files.
 - **Blog posts**: `content/<lang>/blog/YYYYMMDD-slug.md` with front matter `kind: article`, `created_at`, `canonical_identifier`, `language`, `title`, `abstract`, `tags`, optional `has_comments`. `get_last_news` (`lib/default.rb`) lists articles deduplicated by canonical identifier, choosing the requested language's version.
 - **Markdown + HTML blocks**: inside `.md` files, use `md_enclose_block` / `md_begin_block` / `md_end_block` (`lib/default.rb`) to wrap Markdown in HTML containers so kramdown keeps parsing the inner Markdown.
-- **Deploy-time config** (`lib/site_config.rb`): `config/deploy.yml` holds flags (`track_stats`, `piwik_site`, `show_subscribe_form`) read in layouts via `SiteConfig.deploy 'key'`; each can be overridden with an env var `NANOC_CONF_<key>`.
+- **Deploy-time config** (`lib/site_config.rb`): `config/deploy.yml` holds flags (`track_stats`, `piwik_site`, `show_subscribe_form`, `show_comments`) read in layouts via `SiteConfig.deploy 'key'`; each can be overridden with an env var `NANOC_CONF_<key>` (parsed as YAML, so `false` is false). Piwik tracking (`track_stats`, stats.josepegea.com is down) and Disqus comments (`show_comments`, gates the posts' `has_comments`) are currently off.
 - Root-level `content/*.html` files like `cv.html` and `contact.html` are meta-refresh redirects (layout `none`); `content/index.md` is the language chooser (layout `bare`).

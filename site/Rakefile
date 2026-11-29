@@ -17,10 +17,13 @@ end
 
 # Deploys the site to GH pages
 task :deploy do
-  # Delete the output folder before and after to safely insert the Piwik tracking code
+  # Delete the output folder before and after so deploy-time flags
+  # (config/deploy.yml, NANOC_CONF_* env vars) can't leak into local builds.
+  # Piwik tracking is off until stats.josepegea.com is back; to enable it,
+  # set track_stats in config/deploy.yml or run with NANOC_CONF_track_stats=true
   delete_task = Rake::Task[:clean]
   delete_task.invoke
-  sh "NANOC_CONF_track_stats=true bundle exec nanoc"
+  sh "bundle exec nanoc"
   sh "bundle exec nanoc deploy"
   delete_task.reenable
   delete_task.invoke

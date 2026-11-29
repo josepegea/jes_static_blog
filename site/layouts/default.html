@@ -31,7 +31,7 @@
       </div>
     <% end %>
 
-		<% if @item[:has_comments] %>
+		<% if SiteConfig.deploy('show_comments') && @item[:has_comments] %>
 			<div id="comments-block">
 				<%= render 'partials/comments_snippet' %>
 			</div>
