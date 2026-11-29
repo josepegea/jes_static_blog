@@ -1,4 +1,11 @@
 <!DOCTYPE HTML>
 <html>
-  <%= yield %>
+  <head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <%= render 'partials/theme_init' %>
+    <title><%= @item[:title] %></title>
+    <link rel="stylesheet" href="<%= @items['/stylesheet/'].path %>">
+    <%= yield %>
+  </head>
 </html>
