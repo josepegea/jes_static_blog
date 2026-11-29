@@ -5,6 +5,8 @@
 		<link rel=”canonical” href=”<%= @item.path %>” />
 		<link rel="alternate" href="<%= @item.path %>" hreflang="x-default" type="text/html">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<%= render 'partials/theme_init' %>
 		<title><%= @item[:title] %></title>
 		<link rel="stylesheet" href="<%= @items['/stylesheet/'].path %>">
 		<meta name="generator" content="nanoc <%= Nanoc::VERSION %>">
@@ -12,7 +14,7 @@
 		<link rel="alternate" type="application/atom+xml" href="/es/feed.xml" title="<%= translated_identifier('feed.xml', 'es')[:title]%>" />
 	</head>
 	<body>
-	<div id="narrow_container">
+	<div id="narrow-container">
 		<div id="main">
 			
 			<%= yield %>

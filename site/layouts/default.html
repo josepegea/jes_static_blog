@@ -5,6 +5,8 @@
 		<link rel=”canonical” href=”<%= @item.path %>” />
 		<%= meta_for_translated_pages(@item) %>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<%= render 'partials/theme_init' %>
 		<title><%= @item[:title] %></title>
 		<link rel="stylesheet" href="<%= @items['/stylesheet/'].path %>" />
 		<meta name="generator" content="nanoc <%= Nanoc::VERSION %>">
@@ -17,6 +19,7 @@
       <ul id="translate">
         <%= language_links(@item) %>
       </ul>
+      <%= render 'partials/theme_selector' %>
     </div>
 
 		<div id="main">
@@ -46,7 +49,6 @@
             </a>
           </li>
           <li><%= t "layout.built_with"%> <a href="http://nanoc.ws/">Nanoc</a></li>
-          <li><%= t "layout.logo_credits"%></li>
         </ul>
         <div id="footer-credits">
           <%= t "layout.footer.credits" %> &nbsp;&nbsp;&nbsp; 2016 &ndash; <%= Date.today.year %>

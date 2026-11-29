@@ -8,9 +8,13 @@ subscription:
   
 layout:
   built_with: "Creado con"
-  logo_credits: "Logo por Eva Egea"
   motto: " Escritos e Ideas de Josep Egea"
   rss_feed: "Feed RSS"
+  theme:
+    label: "Tema"
+    auto: "Auto"
+    light: "Claro"
+    dark: "Oscuro"
   options:
     home: "Inicio"
     articles: "Blog"

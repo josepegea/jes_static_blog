@@ -38,6 +38,7 @@ Quick jump to ...
 
 ## Professional Experience
 
+<div class="timeline-scroller">
 <table class="timeline">
 <thead>
 <tr>
@@ -87,6 +88,7 @@ Quick jump to ...
 </tr>
 </tbody>
 </table>
+</div>
 
 ### *Marketer.tech<br/><https://www.marketer.tech><br/>**January 2022-Present day*** Full Stack Engineer and Team lead
 

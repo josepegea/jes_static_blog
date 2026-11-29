@@ -1,24 +1,122 @@
-$body-font: "Lucida Sans", "Lucida", sans-serif;
-$titles-font: Georgia, Palatino, serif;
+// Fonts: every role uses the system UI font for now. The roles are kept
+// apart so they can diverge again (originally: body sans-serif, titles
+// serif, logo monospace)
+$body-font: var(--body-font);
+$titles-font: var(--titles-font);
+$mono-font: var(--mono-font);
 
-$link-color 	:#487fff;
-$body-color 	:#fff;
-$page-color 	:#fff;
+// Colors are CSS custom properties so they can switch with the color scheme
+:root {
+  color-scheme: light dark;
 
-$blockquote-border-color 		:#ddd;
-$blockquote-background-color 	:#fff;
-$blockquote-text-color 			:#777;
-$blockquote-first-text-color 	:#ccc;
+  --body-font: system-ui, sans-serif;
+  --titles-font: system-ui, sans-serif;
+  --mono-font: system-ui, sans-serif;
 
-$abstract-background-color 		:#F5F9FD;
-$abstract-text-color 			:#777;
+  --text-color: #222;
+  --link-color: #2f6ae0;
+  --body-color: #fff;
+  --page-color: #fff;
 
-$notice-background-color		:#FDF9F2;
-$notice-text-color				:#441805;
-$notice-h2-color				:#5a1e07;
-$notice-border-color			:#a8958d;
+  --blockquote-border-color: #ddd;
+  --blockquote-background-color: transparent;
+  --blockquote-text-color: #777;
+  --blockquote-first-text-color: #bbb;
 
-$separators-color 				:#ccc;
+  --abstract-background-color: #f5f9fd;
+  --abstract-text-color: #666;
+
+  --notice-background-color: #fdf9f2;
+  --notice-text-color: #441805;
+  --notice-h2-color: #5a1e07;
+  --notice-border-color: #a8958d;
+
+  --separators-color: #ccc;
+
+  --input-background-color: #fff;
+  --input-border-color: #888;
+  --button-bg-color: #3f8dd2;
+  --button-txt-color: #fff;
+  --button-bg-color-hv: #2e6db5;
+
+  --hanging-color: #888;
+  --hanging-strong-color: #666;
+
+  --subscription-text-color: #4f65a5;
+  --subscription-border-color: #6e7eab;
+  --subscription-assurance-color: #5b6a9c;
+}
+
+@mixin dark-colors {
+  color-scheme: dark;
+
+  --text-color: #e2e4e8;
+  --link-color: #7fa8ff;
+  --body-color: #16181c;
+  --page-color: #16181c;
+
+  --blockquote-border-color: #3a3e45;
+  --blockquote-text-color: #a0a6ae;
+  --blockquote-first-text-color: #5c626b;
+
+  --abstract-background-color: #1e2530;
+  --abstract-text-color: #a9b1bc;
+
+  --notice-background-color: #29221c;
+  --notice-text-color: #e6d5c7;
+  --notice-h2-color: #f0c8a6;
+  --notice-border-color: #7a665c;
+
+  --separators-color: #3a3e45;
+
+  --input-background-color: #23262b;
+  --input-border-color: #5c626b;
+
+  --hanging-color: #8b919a;
+  --hanging-strong-color: #a8aeb6;
+
+  --subscription-text-color: #a9b8e6;
+  --subscription-border-color: #6e7eab;
+  --subscription-assurance-color: #8f9cc8;
+}
+
+// The theme follows the system unless the theme selector sets
+// data-theme on <html>. Only on screen, so printing keeps the light colors
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-colors;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    @include dark-colors;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+$text-color: var(--text-color);
+$link-color: var(--link-color);
+$body-color: var(--body-color);
+$page-color: var(--page-color);
+
+$blockquote-border-color: var(--blockquote-border-color);
+$blockquote-background-color: var(--blockquote-background-color);
+$blockquote-text-color: var(--blockquote-text-color);
+$blockquote-first-text-color: var(--blockquote-first-text-color);
+
+$abstract-background-color: var(--abstract-background-color);
+$abstract-text-color: var(--abstract-text-color);
+
+$notice-background-color: var(--notice-background-color);
+$notice-text-color: var(--notice-text-color);
+$notice-h2-color: var(--notice-h2-color);
+$notice-border-color: var(--notice-border-color);
+
+$separators-color: var(--separators-color);
 
 $small-phone-width 				:320px;
 $phone-width 					:480px;
@@ -29,12 +127,12 @@ $desktop-width					:1280px;
 $max-page-width					:990px;
 $narrow-page-width				:500px;
 
-$button-bg-color				:#3F8DD2;
-$button-txt-color				:#fff;
-$button-bg-color-hv				:#2E6DB5;
+$button-bg-color: var(--button-bg-color);
+$button-txt-color: var(--button-txt-color);
+$button-bg-color-hv: var(--button-bg-color-hv);
 
-$hanging-color :#888;
-$hanging-strong-color: #666;
+$hanging-color: var(--hanging-color);
+$hanging-strong-color: var(--hanging-strong-color);
 
 $time-line-color :$notice-h2-color;
 $time-slice-color :$notice-text-color;
@@ -47,19 +145,16 @@ $time-slice-background-color :$notice-background-color;
 	padding: 0px;
 }
 
-@mixin rounded-corners($radius) {
-  -moz-border-radius: $radius;
-  -webkit-border-radius: $radius;
-  -khtml-border-radius: $radius;
-  border-radius: $radius;
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
 	background: $body-color;
+	color: $text-color;
 	font-family: $body-font;
   box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  -webkit-box-sizing: border-box;
 }
 
 @mixin basic-container {
@@ -67,7 +162,6 @@ body {
 	position: relative;
 	margin: 0;
 	padding: 0;
-	margin: 0;
 	top: 0px;
 	left: 0px;
 	margin-left:auto;
@@ -101,6 +195,27 @@ body {
 #narrow-container {
 	@include basic-container;
 	max-width: $narrow-page-width;
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+
+	#sidebar {
+		order: -1;
+		position: static;
+		width: auto;
+		padding: 60px 16px 0;
+		text-align: center;
+	}
+
+	#main {
+		padding: 20px 16px;
+		min-height: 0px;
+	}
+
+	#logo {
+		width: auto;
+		font-size: 32px;
+	}
 }
 
 p {
@@ -120,37 +235,36 @@ a:hover {
 	text-decoration:underline;
 }
 
-.lang-link {
+.lang_link {
 	font-size:24px;
+}
+
+img {
+	max-width: 100%;
 }
 
 input, select, button, .button {
 	font-size:16px;
-	font-family: Helvetica, sans-serif;
-	/* padding:8px; */
+	font-family: $body-font;
 	height:42px;
-	@include rounded-corners(8px);
-	border:3px solid #888;
+	border-radius: 8px;
+	border:3px solid var(--input-border-color);
+	background-color: var(--input-background-color);
+	color: $text-color;
 }
 
 option {
-	font-family: Helvetica, sans-serif;
+	font-family: $body-font;
 }
 
 select {
 	padding: 8px 30px 8px 8px;
 	height:48px;
-	/* -webkit-appearance: menulist-button; */
 	-webkit-appearance: menulist-button;
-	/* -moz-appearance: none; */
-	background-color:#fff;
-	@include rounded-corners(8px);
-	border:3px solid #888;
 }
 
 button, .button {
 	-webkit-appearance: none;
-	@include rounded-corners(8px);
 	padding:0px 8px;
 	background-color:$button-bg-color;
 	color:$button-txt-color;
@@ -165,7 +279,7 @@ label {
 	display:block;
 	font-weight: bold;
 	font-size:14px;
-	font-family: Helvetica, sans-serif;
+	font-family: $body-font;
 }
 
 #main {
@@ -175,6 +289,7 @@ label {
 	padding-bottom: 20px;
 
 	min-height: 450px;
+	overflow-wrap: break-word;
 
   h1, h2, h3 {
     position: relative;
@@ -184,7 +299,7 @@ label {
 	h1 {
 		font-size: 40px;
 		font-weight: normal;
-		line-height: 40px;
+		line-height: 1.1;
 		letter-spacing: -1px;
 		margin-bottom:0.5em;
     position: relative;
@@ -200,6 +315,7 @@ label {
     margin-top: 40px;
     margin-bottom: 35px;
     font-size: 36px;
+    line-height: 1.2;
   }
 
   h3 + h4 {
@@ -213,7 +329,7 @@ label {
 	p {
 		margin: 15px 0;
 		font-size: 16px;
-		line-height: 1.4em;
+		line-height: 1.5em;
 	}
 
   h4 + p {
@@ -226,6 +342,7 @@ label {
 
 	li {
 		font-size: 15px;
+		line-height: 1.4em;
     padding-bottom:8px;
 	}
 
@@ -258,7 +375,7 @@ label {
 		background:$abstract-background-color;
 		p {
 		  font-size: 16px;
-			line-height: 1.2em;
+			line-height: 1.3em;
 			padding:10px 4px 12px 12px;
 			margin: 4px 0 20px;
 		}
@@ -274,13 +391,18 @@ label {
     }
   }
 
+  .timeline-scroller {
+    overflow-x: auto;
+    margin: 15px 0px 38px;
+  }
+
   table.timeline {
     table-layout: fixed;
     width: 100%;
     border-collapse: collapse;
     font-size: 12px;
     color: $time-line-color;
-    margin: 15px 0px 38px;
+    margin: 0px;
     td,th {
       padding: 6px 4px;
       border-bottom: solid 1px;
@@ -288,6 +410,8 @@ label {
     th {
       text-align: left;
       padding-top: 0px;
+      white-space: nowrap;
+      overflow-wrap: normal;
       &.timeline-tick {
         border-left: solid 2px;
       }
@@ -313,7 +437,7 @@ label {
   }
 
 	.notice {
-		font-family: Helvetica, sans-serif;
+		font-family: $body-font;
 		color:$notice-text-color;
 		line-height: 1.2em;
 		background:$notice-background-color;
@@ -321,7 +445,7 @@ label {
 		padding:12px 8px 2px 12px;
 		p {
 			font-size: 14px;
-			line-height: 1.2em;
+			line-height: 1.3em;
 			padding:0;
 			margin:0.5em 0;
 		}
@@ -402,6 +526,42 @@ label {
   padding: 8px 20px 8px 0px;
 }
 
+#translate {
+  display: inline-block;
+}
+
+#theme-selector {
+  display: inline-block;
+  margin-left: 2em;
+  color: $hanging-color;
+
+  &[hidden] {
+    display: none;
+  }
+
+  button {
+    font: inherit;
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: $link-color;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: none;
+    text-decoration: underline;
+  }
+
+  button[aria-pressed="true"] {
+    color: $text-color;
+    cursor: default;
+    text-decoration: none;
+  }
+}
+
 #sidebar {
 	position: absolute;
 	top: 20px;
@@ -409,13 +569,6 @@ label {
 	width: 200px;
 	padding: 20px 20px 0 0;
 	text-align: right;
-
-	h2 {
-		font-size: 20px;
-		font-family:Courier, monospace;
-		color: #333;
-		line-height: 1em;
-	}
 
 	ul {
 		list-style-type: none;
@@ -435,9 +588,6 @@ label {
 	}
 }
 
-#credits-sidebar {
-}
-
 #credits-main {
 	display:block;
 	text-align:center;
@@ -448,10 +598,7 @@ label {
 	@include horiz-list;
 }
 
-#logo-boxtop {
-	a {
-		color:#444;
-	}
+#logo-box {
 	a:hover {
 		text-decoration:none;
 	}
@@ -460,22 +607,15 @@ label {
 #logo {
 	display:block;
 	width:200px;
-	top:0px;
-	left:0px;
-	background-image:url(/images/jes_logo-200.jpg);
-	background-position:top left;
-	background-repeat:no-repeat;
-	padding-top:106px;
 	font-size: 24px;
-	font-family:Courier, monospace;
-
-	a:hover {
-		text-decoration:none;
-	}
+	font-family: $mono-font;
 }
 
 #motto {
+	display: block;
+	margin-top: 4px;
 	font-size:12px;
+	color: $hanging-strong-color;
 }
 
 #alt-logo-container {
@@ -503,25 +643,22 @@ label {
 	padding-left: 280px;
 	padding-right:40px;
 	padding-bottom:40px;
-	background-image: url(/images/mail-envel-120.png);
-	background-position: 140px 0px;
-	background-repeat:no-repeat;
 	.form-container {
-		font-family: Helvetica, sans-serif;
+		font-family: $body-font;
 		background:$abstract-background-color;
-		color:#4f65a5;
+		color: var(--subscription-text-color);
 		padding:10px 12px 10px 12px;
 		margin: 4px 0 0px;
-		border-left:solid 16px #6e7eab;
+		border-left:solid 16px var(--subscription-border-color);
 	}
 	.subscription-abstract {
 		font-size:16px;
 		margin-bottom:1em;
 	}
 	.subscription-assurance {
-		font-family: Helvetica, sans-serif;
+		font-family: $body-font;
 		font-size:12px;
-		color:#5b6a9c;
+		color: var(--subscription-assurance-color);
 		padding: 2px 0px 16px;
 	}
 }
@@ -639,24 +776,31 @@ img.section-hero2 {
     font-size: 40px;
     line-height: 40px;
     text-align: center;
-    color: lightgray;
+    color: $separators-color;
   }
 }
 
 @media screen and (max-width: $max-phone-width)
 {
+  // Stack the page instead of positioning the header absolutely:
+  // language links, then logo and menu, then the content
+  #container {
+    display: flex;
+    flex-direction: column;
+  }
+
   #topbar {
-    font-size: 10px;
-    padding: 20px 8px 8px 0px;
+    order: -2;
+    position: static;
+    font-size: 14px;
+    padding: 8px 16px 0px;
   }
 
 	#sidebar {
-		position: absolute;
-		top: 0px;
-		left:0px;
-		width: 100%;
-		height: 60px;
-		padding: 0;
+		order: -1;
+		position: static;
+		width: auto;
+		padding: 0 16px;
 		border:none;
 		text-align: center;
 		@include horiz-list;
@@ -664,18 +808,38 @@ img.section-hero2 {
 
 	#main {
 		width: auto;
-		padding-top: 130px;
+		padding-top: 24px;
 		padding-left: 16px;
 		padding-right: 16px;
 		padding-bottom: 20px;
 		min-height: 0px;
 		h1 {
 			font-size: 32px;
-			line-height: 32px;
-			letter-spacing: -1px;
       em, i {
         font-size: 24px;
       }
+		}
+		h2 {
+			margin-top: 32px;
+			margin-bottom: 20px;
+			font-size: 28px;
+		}
+		li {
+			font-size: 16px;
+		}
+		blockquote {
+			border-left-width: 8px;
+			p {
+				font-size: 20px;
+				line-height: 1.5em;
+			}
+		}
+		.columns {
+			column-count: 1;
+			padding: 12px 10px 12px 24px;
+		}
+		table.timeline {
+			min-width: 600px;
 		}
     ul.article-list.hanging {
       .article-item-date {
@@ -687,17 +851,13 @@ img.section-hero2 {
       }
     }
     .skills-box {
-      // width: 100%;
-      // min-height: auto;
-      font-size: 10px;
+      display: block;
+      width: auto;
+      min-height: 0;
+      ul li {
+        font-size: 14px;
+      }
     }
-	}
-
-	#narrow-container {
-		#main {
-			padding-top: 60px;
-			text-align:center;
-		}
 	}
 
 	#logo-container {
@@ -711,42 +871,23 @@ img.section-hero2 {
 	}
 
 	#logo {
-		height:40px;
-		width:200px;
-		top:0px;
-		left:0px;
-		background-image:url(/images/jes_logo-200.jpg);
-		background-position:top left;
-		background-repeat:no-repeat;
-		background-size:contain;
-		padding-top:10px;
-		padding-left:100px;
-		font-size: 18px;
-		font-family:Courier, monospace;
-		text-align:left;
-	}
-
-	#motto {
-		position:absolute;
-		top:32px;
-		left:105px;
-		height:32px;
-		padding:0;
-		font-size:12px;
+		width: auto;
+		font-size: 22px;
 	}
 
   #alt-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 	  #alternate-logo {
 		  height:50px;
 		  width:50px;
-      margin: 0px 0px 0px 10px;
+      margin: 0px;
       background-size: 50px;
       border-radius: 50px;
 	  }
     a {
-      position: absolute;
-      top: 10px;
-      right: 20px;
+      margin-top: 0px;
     }
   }
 
@@ -755,23 +896,27 @@ img.section-hero2 {
 		border-top: solid 1px $separators-color;
 		border-bottom: solid 1px $separators-color;
 		padding:8px 10px;
+		margin: 10px 0 0;
 
 		li {
 			font-size:16px;
+			line-height: 28px;
 		}
 	}
 
-	#credits-sidebar {
-		display:none;
+	// No room for icons hanging in the left margin
+	.icon-hang-left:before, .github:before, .website:before, .video:before {
+		display: none;
 	}
 
 	#subcription-form {
 		padding-left: 16px;
-		background-image: none;
+		padding-right: 16px;
 	}
 
 	#comments-block {
 		padding-left: 16px;
+		padding-right: 16px;
 	}
 
   .cv {
@@ -785,7 +930,6 @@ img.section-hero2 {
       }
       b, strong {
         font-size:16px;
-        $hanging-colorr:#888;
         padding-left:0px;
         display:block;
       }
@@ -796,12 +940,11 @@ img.section-hero2 {
 @media screen and (max-width: $phone-width)
 // This includes the phone CSS. Only additional adjustments need to be applied here.
 {
-  #topbar {
-    padding: 10px 8px 8px 0px;
-  }
 	#main-options {
+		padding: 8px 0px;
 		li {
-			font-size:14px;
+			font-size:15px;
+			padding: 0 8px 0 6px;
 		}
 	}
 }
@@ -812,6 +955,7 @@ img.section-hero2 {
 	#main-options {
 		li {
 			font-size:14px;
+			padding: 0 5px 0 4px;
 		}
 	}
 }
@@ -819,7 +963,6 @@ img.section-hero2 {
 @media screen and (max-width: $tablet-width) and (min-width: $max-phone-width + 1)
 {
 	#main {
-		$hanging-color-left: 180px;
 		padding-right: 10px;
 	  padding-left: 174px;
 		min-height: 450px;
@@ -842,15 +985,8 @@ img.section-hero2 {
 	}
 
 	#logo {
-		display:block;
 		width: 140px;
-		background-size:140px;
-		padding-top:80px;
-		font-size: 18px;
-	}
-
-	#motto {
-		font-size:12px;
+		font-size: 17px;
 	}
 
   #alt-logo-container {
@@ -869,7 +1005,6 @@ img.section-hero2 {
 	#subcription-form {
 		padding-left: 180px;
 		padding-right: 10px;
-		background-position: 40px 0px;
 	}
 	#comments-block {
 		padding-left: 180px;
@@ -892,7 +1027,7 @@ img.section-hero2 {
 
 // Print using wide layout
 @media print {
-  #translate, #main-options {
+  #translate, #theme-selector, #main-options {
     display: none;
   }
 

@@ -1,0 +1,46 @@
+<div id="theme-selector" role="group" aria-label="<%= t 'layout.theme.label' %>" hidden>
+  <button type="button" data-theme-choice="auto"><%= t 'layout.theme.auto' %></button>
+  |
+  <button type="button" data-theme-choice="light"><%= t 'layout.theme.light' %></button>
+  |
+  <button type="button" data-theme-choice="dark"><%= t 'layout.theme.dark' %></button>
+</div>
+<script>
+  (function () {
+    var selector = document.getElementById('theme-selector');
+    var buttons = selector.querySelectorAll('button');
+
+    function currentTheme() {
+      return document.documentElement.dataset.theme || 'auto';
+    }
+
+    function markCurrent() {
+      var theme = currentTheme();
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.themeChoice === theme);
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var theme = button.dataset.themeChoice;
+        if (theme === 'auto') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = theme;
+        }
+        try {
+          if (theme === 'auto') {
+            localStorage.removeItem('theme');
+          } else {
+            localStorage.setItem('theme', theme);
+          }
+        } catch (e) {}
+        markCurrent();
+      });
+    });
+
+    markCurrent();
+    selector.hidden = false;
+  })();
+</script>
