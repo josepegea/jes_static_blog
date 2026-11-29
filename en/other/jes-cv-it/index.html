@@ -5,6 +5,17 @@
 		<link rel=”canonical” href=”/en/other/jes-cv-it/” />
 		
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+				<script>
+			// Apply the stored theme before the page renders, to avoid a flash
+			try {
+				var theme = localStorage.getItem('theme');
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+			} catch (e) {}
+		</script>
+
 		<title>Josep Egea - CV</title>
 		<link rel="stylesheet" href="/stylesheet.css" />
 		<meta name="generator" content="nanoc 4.14.8">
@@ -17,6 +28,53 @@
       <ul id="translate">
         
       </ul>
+      <div id="theme-selector" role="group" aria-label="Theme" hidden>
+  <button type="button" data-theme-choice="auto">Auto</button>
+  |
+  <button type="button" data-theme-choice="light">Light</button>
+  |
+  <button type="button" data-theme-choice="dark">Dark</button>
+</div>
+<script>
+  (function () {
+    var selector = document.getElementById('theme-selector');
+    var buttons = selector.querySelectorAll('button');
+
+    function currentTheme() {
+      return document.documentElement.dataset.theme || 'auto';
+    }
+
+    function markCurrent() {
+      var theme = currentTheme();
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.themeChoice === theme);
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var theme = button.dataset.themeChoice;
+        if (theme === 'auto') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = theme;
+        }
+        try {
+          if (theme === 'auto') {
+            localStorage.removeItem('theme');
+          } else {
+            localStorage.setItem('theme', theme);
+          }
+        } catch (e) {}
+        markCurrent();
+      });
+    });
+
+    markCurrent();
+    selector.hidden = false;
+  })();
+</script>
+
     </div>
 
 		<div id="main">
@@ -57,7 +115,8 @@
 
   <h2 id="professional-experience">Professional Experience</h2>
 
-  <table class="timeline">
+  <div class="timeline-scroller">
+<table class="timeline">
 <thead>
 <tr>
 <th></th>
@@ -106,6 +165,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 
   <h3 id="marketertechbrhttpswwwmarketertechbrjanuary-2022-present-day-full-stack-engineer-and-team-lead"><em>Marketer.tech<br /><a href="https://www.marketer.tech">https://www.marketer.tech</a><br /><strong>January 2022-Present day</strong></em> Full Stack Engineer and Team lead</h3>
 
@@ -171,9 +231,13 @@ research and business development, working in several IT areas, like
 Outsourcing management, ERP software deployment, IT department
 reorganization or optimization of development teams, to name a few.</p>
 
-  <p class="page-break"><img src="/images/cv/josep_presentation_new.png" class="section-hero" /></p>
+  <div class="section-opener page-break">
 
-  <h2 id="public-speeches-and-presentations">Public Speeches and Presentations</h2>
+    <p><img src="/images/cv/josep_presentation_light.png" alt="" class="opener-photo only-light" /><img src="/images/cv/josep_presentation_new.png" alt="" class="opener-photo only-dark" /></p>
+
+    <h2 id="public-speeches-and-presentations">Public Speeches and Presentations</h2>
+
+  </div>
 
   <h3 id="madridrbbrhttpswwwmadridrbcombr2020---present-day-organizer-of-the-madrid-ruby-users-group-madridrb"><em>Madrid.rb<br /><a href="https://www.madridrb.com/">https://www.madridrb.com/</a><br /><strong>2020 - Present day</strong></em> Organizer of the Madrid Ruby Users Group (Madrid.rb)</h3>
 
@@ -231,14 +295,17 @@ thanks to Termux and a custom developed gem.</p>
     <li><strong>Video</strong>: <a href="https://vimeo.com/482309000/1534e97efd">https://vimeo.com/482309000/1534e97efd</a></li>
   </ul>
 
-  <p class="page-break"><img src="/images/cv/josep_ghprofile.png" class="section-hero2" /></p>
+  <div class="section-opener page-break">
 
-  <h2 id="open-source">Open Source</h2>
+    <p><img src="/images/cv/github_activity_light.png" alt="" class="opener-screenshot only-light" /><img src="/images/cv/github_activity_dark.png" alt="" class="opener-screenshot only-dark" /></p>
+
+    <h2 id="open-source">Open Source</h2>
+
+  </div>
 
   <p>I’m the creator of several Open Source projects and have contributed
 to many others.</p>
 
-  <div class="relative"><div class="github"></div></div>
   <p><a href="https://github.com/josepegea">https://github.com/josepegea</a></p>
 
   <p><a href="/en/open_source/">https://www.josepegea.com/open_source</a></p>
@@ -256,7 +323,7 @@ environment for Ruby code, similar to what Smalltalk provides.</p>
 
   <p><strong>TkInspectRails</strong> adds helpers to use TkInspect with Ruby on Rails
 apps.</p>
-  <div class="relative"><div class="github"></div></div>
+
   <p><a href="https://github.com/josepegea/tk_component">https://github.com/josepegea/tk_component</a>
 <br />
 <a href="https://github.com/josepegea/tk_inspect">https://github.com/josepegea/tk_inspect</a>
@@ -266,7 +333,7 @@ apps.</p>
   <h3 id="termuxrubyapi2019-creator-of-termuxrubyapi"><em>TermuxRubyApi<strong>2019</strong></em> Creator of TermuxRubyApi</h3>
 
   <p>A Ruby Gem for interacting with Android API from within Termux.</p>
-  <div class="relative"><div class="github"></div></div>
+
   <p><a href="https://github.com/josepegea/termux_ruby_api">https://github.com/josepegea/termux_ruby_api</a></p>
 
   <h3 id="onruby2020-present-day-contributor-to-onruby"><em>OnRuby<strong>2020-Present day</strong></em> Contributor to OnRuby</h3>
@@ -275,7 +342,6 @@ apps.</p>
 groups. We use it for Madrid.rb and I have contributed several
 improvements to the codebase.</p>
 
-  <div class="relative"><div class="github"></div></div>
   <p><a href="https://github.com/phoet/on_ruby">https://github.com/phoet/on_ruby</a></p>
 
   <h3 id="scenic-mysql-adapter2018-patch-to-fix-schemarb-generation-on-rails-4x"><em>Scenic MySql Adapter<strong>2018</strong></em> Patch to Fix schema.rb generation on Rails 4.x</h3>
@@ -289,7 +355,6 @@ support SQL views with <strong>ActiveRecord</strong>.</p>
   <p>Created a patch and submitted a PR to fix the issue that was merged
 into master.</p>
 
-  <div class="relative"><div class="github"></div></div>
   <p><strong>PR</strong>: <a href="https://github.com/EmpaticoOrg/scenic-mysql_adapter/pull/5">https://github.com/EmpaticoOrg/scenic-mysql_adapter/pull/5</a></p>
 
   <h3 id="active-support2019-patch-to-improve-activesupportduration"><em>Active Support<strong>2019</strong></em> Patch to improve ActiveSupport::Duration</h3>
@@ -301,67 +366,70 @@ seconds”).</p>
   <p>Created a patch to add a <code>normalize</code> method and submitted a PR to
 the Rails repo, but it wasn’t merged.</p>
 
-  <div class="relative"><div class="github"></div></div>
   <p><strong>PR</strong>: <a href="https://github.com/rails/rails/pull/35197">https://github.com/rails/rails/pull/35197</a></p>
 
   <h2 class="page-break" id="technical-skills">Technical Skills</h2>
 
   <p>A selection of technical skills.</p>
 
-  <div class="skills-box">
+  <div class="skills-grid">
 
-    <h3 id="languages-and-tools">Languages and Tools</h3>
+    <div class="skills-box">
 
-    <ul>
-      <li>Ruby</li>
-      <li>Javascript and TypeScript</li>
-      <li>Objective-C and Cocoa</li>
-      <li>C and UNIX tools: Lexx, Yacc …</li>
-      <li>Git, SVN, GitHub, GitLab, BitBucket</li>
-      <li>GNU Emacs</li>
-    </ul>
+      <h3 id="languages-and-tools">Languages and Tools</h3>
 
-  </div>
+      <ul>
+        <li>Ruby</li>
+        <li>Javascript and TypeScript</li>
+        <li>Objective-C and Cocoa</li>
+        <li>C and UNIX tools: Lexx, Yacc …</li>
+        <li>Git, SVN, GitHub, GitLab, BitBucket</li>
+        <li>GNU Emacs</li>
+      </ul>
 
-  <div class="skills-box">
+    </div>
 
-    <h3 id="software-development">Software Development</h3>
+    <div class="skills-box">
 
-    <ul>
-      <li>OOP &amp; OOD</li>
-      <li>TDD</li>
-      <li>Agile, Scrum, Kanban</li>
-      <li>Jira and other project tools</li>
-      <li>Remote communication tools</li>
-    </ul>
+      <h3 id="software-development">Software Development</h3>
 
-  </div>
+      <ul>
+        <li>OOP &amp; OOD</li>
+        <li>TDD</li>
+        <li>Agile, Scrum, Kanban</li>
+        <li>Jira and other project tools</li>
+        <li>Remote communication tools</li>
+      </ul>
 
-  <div class="skills-box">
+    </div>
 
-    <h3 id="backend">Backend</h3>
+    <div class="skills-box">
 
-    <ul>
-      <li>PostgreSQL, MySQL</li>
-      <li>Google Big Query, ClickHouse</li>
-      <li>Redis, Sidekiq</li>
-      <li>GCP, AWS</li>
-      <li>Apache, Linux, UNIX</li>
-      <li>Vagrant, Docker</li>
-    </ul>
+      <h3 id="backend">Backend</h3>
 
-  </div>
+      <ul>
+        <li>PostgreSQL, MySQL</li>
+        <li>Google Big Query, ClickHouse</li>
+        <li>Redis, Sidekiq</li>
+        <li>GCP, AWS</li>
+        <li>Apache, Linux, UNIX</li>
+        <li>Vagrant, Docker</li>
+      </ul>
 
-  <div class="skills-box">
+    </div>
 
-    <h3 id="web-development">Web Development</h3>
+    <div class="skills-box">
 
-    <ul>
-      <li>Plain HTML5, CSS, SCSS</li>
-      <li>Ruby on Rails (including HotWire)</li>
-      <li>React (hooks), Angular, Stimulus.js, Vanilla JS</li>
-      <li>Storybook</li>
-    </ul>
+      <h3 id="web-development">Web Development</h3>
+
+      <ul>
+        <li>Plain HTML5, CSS, SCSS</li>
+        <li>Ruby on Rails (including HotWire)</li>
+        <li>React (hooks), Angular, Stimulus.js, Vanilla JS</li>
+        <li>Storybook</li>
+      </ul>
+
+    </div>
 
   </div>
 
@@ -380,10 +448,8 @@ experience for photography lovers, where they could learn more about
 the craft, practice their skills in scenic locations and meet with
 other enthusiasts.</p>
 
-  <div class="relative"><div class="website"></div></div>
   <p><a href="https://www.flickr.com/photos/evadium/albums">https://www.flickr.com/photos/evadium/albums</a></p>
 
-  <div class="relative"><div class="video"></div></div>
   <p><a href="https://www.youtube.com/watch?v=UVSq6nz674w">https://www.youtube.com/watch?v=UVSq6nz674w</a></p>
 
   <h3 id="nexus-servicios-de-informacin-1993-2000-software-developer-project-manager-and-technical-lead"><em>Nexus Servicios de Información <strong>1993-2000</strong></em> Software Developer, Project Manager and Technical Lead</h3>

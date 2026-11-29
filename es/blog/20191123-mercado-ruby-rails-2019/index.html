@@ -6,6 +6,17 @@
 		<link rel="alternate" href="/en/blog/20191123-ruby-and-rails-market-2019/" hreflang="en" type="text/html">
 <link rel="alternate" href="/es/blog/20191123-mercado-ruby-rails-2019/" hreflang="es" type="text/html">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+				<script>
+			// Apply the stored theme before the page renders, to avoid a flash
+			try {
+				var theme = localStorage.getItem('theme');
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+			} catch (e) {}
+		</script>
+
 		<title>Ruby y Rails en 2019. Más que Cool</title>
 		<link rel="stylesheet" href="/stylesheet.css" />
 		<meta name="generator" content="nanoc 4.14.8">
@@ -20,6 +31,53 @@
  | 
 Español
       </ul>
+      <div id="theme-selector" role="group" aria-label="Tema" hidden>
+  <button type="button" data-theme-choice="auto">Auto</button>
+  |
+  <button type="button" data-theme-choice="light">Claro</button>
+  |
+  <button type="button" data-theme-choice="dark">Oscuro</button>
+</div>
+<script>
+  (function () {
+    var selector = document.getElementById('theme-selector');
+    var buttons = selector.querySelectorAll('button');
+
+    function currentTheme() {
+      return document.documentElement.dataset.theme || 'auto';
+    }
+
+    function markCurrent() {
+      var theme = currentTheme();
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.themeChoice === theme);
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var theme = button.dataset.themeChoice;
+        if (theme === 'auto') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = theme;
+        }
+        try {
+          if (theme === 'auto') {
+            localStorage.removeItem('theme');
+          } else {
+            localStorage.setItem('theme', theme);
+          }
+        } catch (e) {}
+        markCurrent();
+      });
+    });
+
+    markCurrent();
+    selector.hidden = false;
+  })();
+</script>
+
     </div>
 
 		<div id="main">
@@ -219,7 +277,6 @@ te bombardeen</strong>.</p>
             </a>
           </li>
           <li>Creado con <a href="http://nanoc.ws/">Nanoc</a></li>
-          <li>Logo por Eva Egea</li>
         </ul>
         <div id="footer-credits">
           Desarrollado y Escrito por Josep Egea, 2018 &nbsp;&nbsp;&nbsp; 2016 &ndash; 2026

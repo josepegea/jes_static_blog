@@ -5,6 +5,17 @@
 		<link rel=”canonical” href=”/en/about/presentations/” />
 		
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+				<script>
+			// Apply the stored theme before the page renders, to avoid a flash
+			try {
+				var theme = localStorage.getItem('theme');
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+			} catch (e) {}
+		</script>
+
 		<title>Presentations by Josep Egea</title>
 		<link rel="stylesheet" href="/stylesheet.css" />
 		<meta name="generator" content="nanoc 4.14.8">
@@ -17,6 +28,53 @@
       <ul id="translate">
         
       </ul>
+      <div id="theme-selector" role="group" aria-label="Theme" hidden>
+  <button type="button" data-theme-choice="auto">Auto</button>
+  |
+  <button type="button" data-theme-choice="light">Light</button>
+  |
+  <button type="button" data-theme-choice="dark">Dark</button>
+</div>
+<script>
+  (function () {
+    var selector = document.getElementById('theme-selector');
+    var buttons = selector.querySelectorAll('button');
+
+    function currentTheme() {
+      return document.documentElement.dataset.theme || 'auto';
+    }
+
+    function markCurrent() {
+      var theme = currentTheme();
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.themeChoice === theme);
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var theme = button.dataset.themeChoice;
+        if (theme === 'auto') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = theme;
+        }
+        try {
+          if (theme === 'auto') {
+            localStorage.removeItem('theme');
+          } else {
+            localStorage.setItem('theme', theme);
+          }
+        } catch (e) {}
+        markCurrent();
+      });
+    });
+
+    markCurrent();
+    selector.hidden = false;
+  })();
+</script>
+
     </div>
 
 		<div id="main">
@@ -178,7 +236,6 @@ Java code. No Android developer account. No app approval process.</p>
             </a>
           </li>
           <li>Built with <a href="http://nanoc.ws/">Nanoc</a></li>
-          <li>Logo by Eva Egea</li>
         </ul>
         <div id="footer-credits">
           Built and Written by Josep Egea &nbsp;&nbsp;&nbsp; 2016 &ndash; 2026

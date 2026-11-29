@@ -5,6 +5,17 @@
 		<link rel=”canonical” href=”/” />
 		<link rel="alternate" href="/" hreflang="x-default" type="text/html">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+				<script>
+			// Apply the stored theme before the page renders, to avoid a flash
+			try {
+				var theme = localStorage.getItem('theme');
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+			} catch (e) {}
+		</script>
+
 		<title>JosepEgea.com</title>
 		<link rel="stylesheet" href="/stylesheet.css">
 		<meta name="generator" content="nanoc 4.14.8">
@@ -12,7 +23,7 @@
 		<link rel="alternate" type="application/atom+xml" href="/es/feed.xml" title="El Blog de Josep Egea (Feed en Español)" />
 	</head>
 	<body>
-	<div id="narrow_container">
+	<div id="narrow-container">
 		<div id="main">
 			
 			<p><a class="lang_link" href="/en/">English Site</a></p>
