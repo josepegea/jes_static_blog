@@ -225,7 +225,7 @@ thanks to Termux and a custom developed gem.
 I'm the creator of several Open Source projects and have contributed
 to many others.
 
-<%= hang_left_icon('github') %>
+
 <https://github.com/josepegea>
 
 <%= l_link_to("https://www.josepegea.com/open_source", "/open_source") %>
@@ -243,7 +243,7 @@ environment for Ruby code, similar to what Smalltalk provides.
 
 **TkInspectRails** adds helpers to use TkInspect with Ruby on Rails
 apps.
-<%= hang_left_icon('github') %>
+
 <https://github.com/josepegea/tk_component>
 <br/>
 <https://github.com/josepegea/tk_inspect>
@@ -253,7 +253,7 @@ apps.
 ### _TermuxRubyApi**2019**_ Creator of TermuxRubyApi
 
 A Ruby Gem for interacting with Android API from within Termux.
-<%= hang_left_icon('github') %>
+
 <https://github.com/josepegea/termux_ruby_api>
 
 ### _OnRuby**2020-Present day**_ Contributor to OnRuby
@@ -262,7 +262,7 @@ OnRuby is a web app and platform for organizing and hosting Ruby user
 groups. We use it for Madrid.rb and I have contributed several
 improvements to the codebase.
 
-<%= hang_left_icon('github') %>
+
 <https://github.com/phoet/on_ruby>
 
 ### _Scenic MySql Adapter**2018**_ Patch to Fix schema.rb generation on Rails 4.x
@@ -276,7 +276,7 @@ With versions of Rails < 5.0, there was an error when generating an
 Created a patch and submitted a PR to fix the issue that was merged
 into master.
 
-<%= hang_left_icon('github') %>
+
 **PR**: <https://github.com/EmpaticoOrg/scenic-mysql_adapter/pull/5>
 
 ### _Active Support**2019**_ Patch to improve ActiveSupport::Duration
@@ -288,7 +288,7 @@ seconds").
 Created a patch to add a `normalize` method and submitted a PR to
 the Rails repo, but it wasn't merged.
 
-<%= hang_left_icon('github') %>
+
 **PR**: <https://github.com/rails/rails/pull/35197>
 
 {:.page-break}
@@ -360,10 +360,10 @@ experience for photography lovers, where they could learn more about
 the craft, practice their skills in scenic locations and meet with
 other enthusiasts.
 
-<%= hang_left_icon('website') %>
+
 <https://www.flickr.com/photos/evadium/albums>
 
-<%= hang_left_icon('video') %>
+
 <https://www.youtube.com/watch?v=UVSq6nz674w>
 
 
