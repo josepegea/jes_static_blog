@@ -45,6 +45,10 @@ $mono-font: var(--mono-font);
   --subscription-text-color: #4f65a5;
   --subscription-border-color: #6e7eab;
   --subscription-assurance-color: #5b6a9c;
+
+  // Pick between light and dark versions of images
+  --light-only-display: block;
+  --dark-only-display: none;
 }
 
 @mixin dark-colors {
@@ -78,6 +82,9 @@ $mono-font: var(--mono-font);
   --subscription-text-color: #a9b8e6;
   --subscription-border-color: #6e7eab;
   --subscription-assurance-color: #8f9cc8;
+
+  --light-only-display: none;
+  --dark-only-display: block;
 }
 
 // The theme follows the system unless the theme selector sets
@@ -766,23 +773,92 @@ label {
   content: url(/images/video_icon.svg);
 }
 
-img.section-hero {
-  width: 100%;
+// Section opener: a short, wide image band, aligned to the right and
+// fading into the page on the left, with the section title over it
+.section-opener {
   position: relative;
-  margin-bottom: -40px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 1%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 1%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 840 / 134;
+  margin: 1.4em 0 0.8em;
+
+  p {
+    position: absolute;
+    inset: 0;
+    margin: 0 !important;
+    overflow: hidden;
+  }
+
+  img {
+    position: absolute;
+    max-width: none;
+  }
+
+  // GitHub activity matrix, cropped to the band's proportions
+  img.opener-screenshot {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    // Gentle, slightly inclined fade, so the title stays readable over it.
+    // Starts past the bottom left corner to keep that edge hidden
+    mask-image: linear-gradient(110deg, transparent 7%, rgba(0, 0, 0, 0.1) 24%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.75) 60%, black 77%);
+  }
+
+  // Melts GitHub's darker background into the page
+  img.opener-screenshot.only-dark {
+    mix-blend-mode: lighten;
+  }
+
+  // Scaled so the band shows the speaker from head to hands
+  img.opener-photo {
+    right: 0;
+    top: -14.3%;
+    height: 150.4%;
+  }
+
+  // Original, dark photo. The fade starts past the titles in the slide,
+  // which are only noise here, and eases in, very mild at first
+  img.opener-photo.only-dark {
+    mask-image: linear-gradient(121deg, transparent 19%, rgba(0, 0, 0, 0.003) 23.5%, rgba(0, 0, 0, 0.014) 28%, rgba(0, 0, 0, 0.036) 32.5%, rgba(0, 0, 0, 0.072) 37%, rgba(0, 0, 0, 0.122) 41.5%, rgba(0, 0, 0, 0.189) 46%, rgba(0, 0, 0, 0.274) 50.5%, rgba(0, 0, 0, 0.378) 55%, rgba(0, 0, 0, 0.501) 59.5%, rgba(0, 0, 0, 0.646) 64%, rgba(0, 0, 0, 0.812) 68.5%, black 73%);
+  }
+
+  // Light version, with the speaker over a white background, so it blends
+  // easily: a long, nearly linear fade, and a lighter, grayscale speaker
+  img.opener-photo.only-light {
+    mask-image: linear-gradient(121deg, transparent 24%, rgba(0, 0, 0, 0.075) 30.4%, rgba(0, 0, 0, 0.151) 36.8%, rgba(0, 0, 0, 0.228) 43.3%, rgba(0, 0, 0, 0.306) 49.7%, rgba(0, 0, 0, 0.384) 56.1%, rgba(0, 0, 0, 0.464) 62.5%, rgba(0, 0, 0, 0.545) 68.9%, rgba(0, 0, 0, 0.628) 75.3%, rgba(0, 0, 0, 0.713) 81.8%, rgba(0, 0, 0, 0.801) 88.2%, rgba(0, 0, 0, 0.893) 94.6%, black 101%);
+    filter: brightness(1.7) contrast(0.95) saturate(0);
+  }
+
+  h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0 !important;
+    padding-bottom: 4px;
+    // Long titles wrap, leaving room for the image on the right
+    max-width: 360px;
+  }
 }
 
-img.section-hero2 {
-  width: 100%;
-  opacity: 30%;
-  margin-bottom: -97px;
+.only-light {
+  display: var(--light-only-display);
 }
+
+.only-dark {
+  display: var(--dark-only-display);
+}
+
 
 @media screen {
   .page-break {
     margin-top: 60px !important;
+  }
+
+  // The image band already separates the section
+  .section-opener.page-break:before {
+    display: none;
   }
 
   .page-break:before {
@@ -798,6 +874,19 @@ img.section-hero2 {
 
 @media screen and (max-width: $max-phone-width)
 {
+	// Taller band and smaller title, so a two line title still fits
+	// left of the image
+	.section-opener {
+		aspect-ratio: auto;
+		height: 90px;
+
+		h2 {
+			font-size: 26px !important;
+			max-width: 250px;
+		}
+
+	}
+
   // Stack the page instead of positioning the header absolutely:
   // language links, then logo and menu, then the content
   #container {

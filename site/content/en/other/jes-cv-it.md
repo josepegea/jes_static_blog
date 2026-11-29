@@ -159,11 +159,13 @@ research and business development, working in several IT areas, like
 Outsourcing management, ERP software deployment, IT department
 reorganization or optimization of development teams, to name a few.
 
-{:.page-break}
+<%= md_begin_block('div', :class => 'section-opener page-break') %>
 
-<img src="/images/cv/josep_presentation_new.png" class="section-hero">
+<img src="/images/cv/josep_presentation_light.png" alt="" class="opener-photo only-light"><img src="/images/cv/josep_presentation_new.png" alt="" class="opener-photo only-dark">
 
 ## Public Speeches and Presentations
+
+<%= md_end_block %>
 
 ### _Madrid.rb<br/><https://www.madridrb.com/><br/>**2020 - Present day**_ Organizer of the Madrid Ruby Users Group (Madrid.rb)
 
@@ -212,11 +214,13 @@ thanks to Termux and a custom developed gem.
 
 - **Video**: <https://vimeo.com/482309000/1534e97efd>
 
-{:.page-break}
+<%= md_begin_block('div', :class => 'section-opener page-break') %>
 
-<img src="/images/cv/josep_ghprofile.png" class="section-hero2">
+<img src="/images/cv/github_activity_light.png" alt="" class="opener-screenshot only-light"><img src="/images/cv/github_activity_dark.png" alt="" class="opener-screenshot only-dark">
 
 ## Open Source
+
+<%= md_end_block %>
 
 I'm the creator of several Open Source projects and have contributed
 to many others.
