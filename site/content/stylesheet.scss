@@ -805,11 +805,24 @@ img.section-hero2 {
     flex-direction: column;
   }
 
+  // Language links on the left, theme selector on the right
   #topbar {
     order: -2;
     position: static;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
     font-size: 14px;
     padding: 8px 16px 0px;
+  }
+
+  #translate {
+    margin: 0;
+    padding: 0;
+  }
+
+  #theme-selector {
+    margin-left: auto;
   }
 
 	#sidebar {
