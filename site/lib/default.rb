@@ -3,6 +3,7 @@
 # All files in the 'lib' directory will be loaded
 # before nanoc starts compiling.
 
+require 'digest'
 require 'active_support'
 require 'active_support/core_ext/object/blank'
 
@@ -98,4 +99,12 @@ end
 
 def hang_left_icon(code)
   "<div class=\"relative\"><div class=\"#{code}\"></div></div>"
+end
+
+# Stylesheet URL with a content hash, so browsers fetch the new CSS
+# after each deploy instead of reusing a cached copy
+
+def stylesheet_url
+  stylesheet = @items['/stylesheet/']
+  "#{stylesheet.path}?v=#{Digest::SHA256.hexdigest(stylesheet.compiled_content)[0, 10]}"
 end

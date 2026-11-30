@@ -8,7 +8,7 @@
 		<meta name="color-scheme" content="light dark">
 		<%= render 'partials/theme_init' %>
 		<title><%= @item[:title] %></title>
-		<link rel="stylesheet" href="<%= @items['/stylesheet/'].path %>" />
+		<link rel="stylesheet" href="<%= stylesheet_url %>" />
 		<meta name="generator" content="nanoc <%= Nanoc::VERSION %>">
 		<link rel="alternate" type="application/atom+xml" href="/<%= @item[:language] %>/feed.xml" title="<%= translated_identifier('feed.xml', @item[:language])[:title]%>" />
 
