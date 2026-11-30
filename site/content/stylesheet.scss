@@ -811,6 +811,88 @@ label {
   }
 }
 
+// Compact "Quick jump to" menu. A native <details>, so it works without JS.
+// Right-aligned under the abstract box, with the list floating over the page
+// like a dropdown. Under #main to override its generic list styles
+#main .quick-jump {
+  position: relative;
+  width: fit-content;
+  // The negative right margin keeps the text aligned with the box above,
+  // leaving the summary's padding for the hover highlight
+  margin: -12px -8px 0 auto;
+  font-family: $titles-font;
+  font-size: 15px;
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    padding: 2px 8px;
+    color: $link-color;
+    border-radius: 4px;
+  }
+
+  // Highlighted like a small button
+  summary:hover, &[open] summary {
+    background: $abstract-background-color;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  // Chevron drawn with borders, so it matches the text weight
+  summary:after {
+    content: "";
+    display: inline-block;
+    width: 0.35em;
+    height: 0.35em;
+    margin: 0 0 0.2em 0.6em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    vertical-align: middle;
+    transition: transform 0.15s;
+  }
+
+  &[open] summary:after {
+    margin-bottom: 0;
+    transform: rotate(-135deg);
+  }
+
+  ul {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    // Undoes the negative margin, to align with the box above
+    right: 8px;
+    margin: 4px 0 0;
+    padding: 6px 0;
+    white-space: nowrap;
+    background: $page-color;
+    border: solid 1px $separators-color;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  li {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding: 3px 16px;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: $abstract-background-color;
+  }
+}
+
 .relative {
   position: relative;
 }

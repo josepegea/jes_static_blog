@@ -21,20 +21,36 @@ language: en
 
 <%= md_end_block %>
 
-<%= md_begin_block('div', :class => 'no-print') %>
-
-Quick jump to ...
-
-<%= md_begin_block('div', :class => 'main_options') %>
-
-* [Professional Experience](#professional-experience)
-* [Public Speeches and Presentations](#public-speeches-and-presentations)
-* [Open Source](#open-source)
-* [Technical Skills](#technical-skills)
-* [Other](#other)
-
-<%= md_end_block %>
-<%= md_end_block %>
+<details class="quick-jump no-print">
+<summary>Quick jump to ...</summary>
+<ul>
+<li><a href="#professional-experience">Professional Experience</a></li>
+<li><a href="#public-speeches-and-presentations">Public Speeches and Presentations</a></li>
+<li><a href="#open-source">Open Source</a></li>
+<li><a href="#technical-skills">Technical Skills</a></li>
+<li><a href="#other">Other</a></li>
+</ul>
+</details>
+<script>
+  // Without JS the dropdown still opens and closes from its summary. This
+  // closes it after jumping, on clicks outside it and with Escape
+  (function() {
+    var menu = document.querySelector('.quick-jump');
+    if (!menu) return;
+    menu.addEventListener('click', function(e) {
+      if (e.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('click', function(e) {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
 
 ## Professional Experience
 
