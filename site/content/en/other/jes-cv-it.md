@@ -39,55 +39,40 @@ Quick jump to ...
 ## Professional Experience
 
 <div class="timeline-scroller">
-<table class="timeline">
-<thead>
-<tr>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th class="timeline-tick">2000</th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th class="timeline-tick">2005</th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th class="timeline-tick">2010</th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th class="timeline-tick">2015</th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th class="timeline-tick">2020</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr class="time-slice">
-<td colspan="5" class="timeline-tick">
-<a href="#other">Software developer & technical writer</a>
-</td>
-<td colspan="7" class="timeline-tick">
-<a href="#penteo-ict-analyst-2000-2007-it-analyst-consultant-and-manager">IT Consultant</a>
-</td>
-<td colspan="8" class="timeline-tick">
-<a href="#evadiumcom-2005---2015-co-founder-and-technical-lead">Co-founder and Technical Lead in a Start up</a>
-</td>
-<td colspan="7">
-<a href="#platform-161-br2019---present-day-software-development-team-lead">Freelance Web Software Developer and Team Lead</a>
-</td>
-</tr>
-</tbody>
-</table>
+<div class="career-chart">
+<div class="career-axis">
+<span style="grid-column: 3 / span 5">2000</span>
+<span style="grid-column: 8 / span 5">2005</span>
+<span style="grid-column: 13 / span 5">2010</span>
+<span style="grid-column: 18 / span 5">2015</span>
+<span style="grid-column: 23 / span 5">2020</span>
+<span style="grid-column: 28 / -1">2025</span>
+</div>
+<div class="career-row">
+<span class="career-bar from-earlier" style="grid-column: 1 / 4"></span>
+<a class="career-label" style="grid-column: 4 / -1" href="#other">Software developer & technical writer</a>
+</div>
+<div class="career-row">
+<span class="career-bar" style="grid-column: 3 / 11"></span>
+<a class="career-label" style="grid-column: 11 / -1" href="#penteo-ict-analyst-2000-2007-it-analyst-consultant-and-manager">IT Consultant</a>
+</div>
+<div class="career-row">
+<span class="career-bar" style="grid-column: 8 / 19"></span>
+<a class="career-label" style="grid-column: 19 / -1" href="#evadiumcom-2005---2015-co-founder-and-technical-lead">Co-founder and Technical Lead in a Start up</a>
+</div>
+<div class="career-row">
+<a class="career-label before" style="grid-column: 1 / 18"
+href="#platform-161-br2019---present-day-software-development-team-lead">Full
+stack
+Web Software Developer and Team Lead</a>
+<span class="career-bar" style="grid-column: 18 / 29"></span>
+</div>
+<div class="career-row">
+<span class="career-label before" style="grid-column: 1 /28">
+Automate and optimize software development with AI tools</span>
+<span class="career-bar open-ended" style="grid-column: 28 / -1"></span>
+</div>
+</div>
 </div>
 
 ### *Marketer.tech<br/><https://www.marketer.tech><br/>**January 2022-Present day*** Full Stack Engineer and Team lead
