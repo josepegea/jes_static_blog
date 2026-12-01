@@ -18,6 +18,7 @@
   --notice-text-color: #333a45;
   --notice-h2-color: #23406e;
   --notice-border-color: #c3ccd9;
+  --career-bar-color: #305aa6;
   --separators-color: #ccc;
   --input-background-color: #fff;
   --input-border-color: #888;
@@ -49,6 +50,7 @@
     --notice-text-color: #c9cfd7;
     --notice-h2-color: #b3c6ec;
     --notice-border-color: #4a5463;
+    --career-bar-color: #b3c6ec;
     --separators-color: #3a3e45;
     --input-background-color: #23262b;
     --input-border-color: #5c626b;
@@ -77,6 +79,7 @@
     --notice-text-color: #c9cfd7;
     --notice-h2-color: #b3c6ec;
     --notice-border-color: #4a5463;
+    --career-bar-color: #b3c6ec;
     --separators-color: #3a3e45;
     --input-background-color: #23262b;
     --input-border-color: #5c626b;
@@ -365,6 +368,56 @@ label {
 #main table.timeline tr.time-slice td a {
   color: var(--notice-text-color);
 }
+#main .career-chart {
+  font-size: 13px;
+  color: var(--notice-text-color);
+  background: repeating-linear-gradient(to right, transparent 0px, transparent calc(100% * 2 / 32), var(--separators-color) calc(100% * 2 / 32), var(--separators-color) calc(calc(100% * 2 / 32) + 1px), transparent calc(calc(100% * 2 / 32) + 1px), transparent calc(500% / 32));
+}
+#main .career-chart .career-axis, #main .career-chart .career-row {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  align-items: center;
+}
+#main .career-chart .career-axis {
+  font-size: 12px;
+  color: var(--notice-h2-color);
+  border-bottom: solid 1px var(--notice-h2-color);
+  margin-bottom: 6px;
+}
+#main .career-chart .career-axis span {
+  padding: 0px 4px 2px;
+  white-space: nowrap;
+}
+#main .career-chart .career-row {
+  min-height: 24px;
+  margin-bottom: 4px;
+}
+#main .career-chart .career-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--career-bar-color);
+  grid-row: 1;
+}
+#main .career-chart .career-bar.from-earlier {
+  border-radius: 0px 6px 6px 0px;
+  background: linear-gradient(to right, transparent, var(--career-bar-color) 60%);
+}
+#main .career-chart .career-bar.open-ended {
+  border-radius: 6px 0px 0px 6px;
+  background: linear-gradient(to right, var(--career-bar-color) 40%, transparent);
+}
+#main .career-chart .career-label {
+  grid-row: 1;
+  padding: 0px 8px;
+  line-height: 1.25em;
+  color: var(--notice-text-color);
+  justify-self: start;
+  background: var(--page-color);
+}
+#main .career-chart .career-label.before {
+  justify-self: end;
+  text-align: right;
+}
 #main .notice {
   font-family: var(--body-font);
   color: var(--notice-text-color);
@@ -647,6 +700,71 @@ label {
   padding: 8px;
 }
 
+#main .quick-jump {
+  position: relative;
+  width: fit-content;
+  margin: -12px -8px 0 auto;
+  font-family: var(--titles-font);
+  font-size: 15px;
+}
+#main .quick-jump summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  padding: 2px 8px;
+  color: var(--link-color);
+  border-radius: 4px;
+}
+#main .quick-jump summary:hover, #main .quick-jump[open] summary {
+  background: var(--abstract-background-color);
+}
+#main .quick-jump summary::-webkit-details-marker {
+  display: none;
+}
+#main .quick-jump summary:after {
+  content: "";
+  display: inline-block;
+  width: 0.35em;
+  height: 0.35em;
+  margin: 0 0 0.2em 0.6em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  vertical-align: middle;
+  transition: transform 0.15s;
+}
+#main .quick-jump[open] summary:after {
+  margin-bottom: 0;
+  transform: rotate(-135deg);
+}
+#main .quick-jump ul {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  right: 8px;
+  margin: 4px 0 0;
+  padding: 6px 0;
+  white-space: nowrap;
+  background: var(--page-color);
+  border: solid 1px var(--separators-color);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+#main .quick-jump li {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  list-style: none;
+}
+#main .quick-jump li a {
+  display: block;
+  padding: 3px 16px;
+  text-decoration: none;
+}
+#main .quick-jump li a:hover {
+  background: var(--abstract-background-color);
+}
+
 .relative {
   position: relative;
 }
@@ -831,7 +949,7 @@ label {
     column-count: 1;
     padding: 12px 10px 12px 24px;
   }
-  #main table.timeline {
+  #main table.timeline, #main .career-chart {
     min-width: 600px;
   }
   #main ul.article-list.hanging .article-item-date {
