@@ -31,6 +31,9 @@ $mono-font: var(--mono-font);
   --notice-h2-color: #23406e;
   --notice-border-color: #c3ccd9;
 
+  // Medium blue, around 6.7:1 against the white page
+  --career-bar-color: #305aa6;
+
   --separators-color: #ccc;
 
   --input-background-color: #fff;
@@ -70,6 +73,8 @@ $mono-font: var(--mono-font);
   --notice-text-color: #c9cfd7;
   --notice-h2-color: #b3c6ec;
   --notice-border-color: #4a5463;
+
+  --career-bar-color: #b3c6ec;
 
   --separators-color: #3a3e45;
 
@@ -144,6 +149,7 @@ $hanging-strong-color: var(--hanging-strong-color);
 $time-line-color :$notice-h2-color;
 $time-slice-color :$notice-text-color;
 $time-slice-background-color :$notice-background-color;
+$career-bar-color: var(--career-bar-color);
 
 
 
@@ -495,16 +501,16 @@ label {
     .career-bar {
       height: 12px;
       border-radius: 6px;
-      background: $time-line-color;
+      background: $career-bar-color;
       grid-row: 1;
       // Stages that started before the chart or haven't ended yet fade out
       &.from-earlier {
         border-radius: 0px 6px 6px 0px;
-        background: linear-gradient(to right, transparent, $time-line-color 60%);
+        background: linear-gradient(to right, transparent, $career-bar-color 60%);
       }
       &.open-ended {
         border-radius: 6px 0px 0px 6px;
-        background: linear-gradient(to right, $time-line-color 40%, transparent);
+        background: linear-gradient(to right, $career-bar-color 40%, transparent);
       }
     }
     .career-label {
