@@ -10,8 +10,21 @@ task view: %w(build) do
   sh "bundle exec nanoc view"
 end
 
+# Port used by the live reload WebSocket server (hard-coded in adsf-live)
+LIVE_RELOAD_PORT = 35729
+
 # Monitors and rebuilds the site
 task :live do
+  # If the port is taken (usually by a leftover `nanoc live`), nanoc fails
+  # with an obscure "no acceptor" EventMachine error, so check it first
+  require 'socket'
+  begin
+    TCPServer.new('0.0.0.0', LIVE_RELOAD_PORT).close
+  rescue Errno::EADDRINUSE
+    holder = `ss -ltnpH 'sport = :#{LIVE_RELOAD_PORT}' 2>/dev/null`.strip
+    abort "Live reload port #{LIVE_RELOAD_PORT} is already in use" \
+          "#{holder.empty? ? '' : ":\n#{holder}"}\nStop that process and try again."
+  end
   sh "bundle exec nanoc live"
 end
 
